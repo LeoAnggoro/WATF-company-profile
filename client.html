@@ -1,0 +1,147 @@
+<html>
+
+<head>
+<link rel="stylesheet" href="css/project.css">
+</head>
+<body>
+
+  <div id="pageWrapper"> <!-- page wrapper-->
+
+    <div id="nav"> <!-- nav-->
+
+     <div id="logo">
+  <img src="images/logo.jpg" width="50" height="50" align="center" /></div>
+
+
+  <div id="nav_wrapper"> <!-- nav wrapper-->
+    <ul class="top-level-menu">
+      <li><a href="home.html">Home</a></li>
+      <li>
+          <a href="project.html">Project</a>
+          <ul class="second-level-menu">
+              <li><a href="project.html">Client Projects</a>
+                <ul class="third-level-menu">
+                    <li><a href="caker.html">Bakso Cak Er</a></li>
+                    <li><a href="hocoup.html">Hocoup</a></li>
+                </ul>
+              </li>
+              <li>
+                  <a href="project.html">Personal Portfolio</a>
+                  <ul class="third-level-menu">
+                    <li><a href="isla.html">Isla</a></li>
+                    <li><a href="nite.html">Nite Deo Roll ON</a></li>
+                    <li><a href="memories.html">Memories</a></li>
+                  </ul>
+            </li>
+        </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    </ul>
+      </div>
+  <!-- end of nav wrapper-->
+    </div> <!-- end of nav-->
+
+    </div>
+
+    <div id="section2">
+      <h2>PROJECTS</h2>
+      <div id="myBtnContainer">
+  <button class="btn active" onclick="filterSelection('all')">All</button>
+  <button class="btn" onclick="filterSelection('client')">Client Projects</button>
+  <button class="btn" onclick="filterSelection('personal')">Personal Portfolio</button>
+</div>
+
+<div class="container">
+  <div class="filterDiv client"
+    <div class="container">
+      <a href="hocoup.html"><img src="images/Client/Hocoup/1.jpg">
+        <div class="overlay"><span class="right">BRANDING</span><span class="left">HOCOUP</span></div></a>
+    </div>
+  </div>
+  <div class="filterDiv personal">
+    <div class="container">
+      <a href="isla.html"><img src="images/Personal/Isla/isla4.jpg">
+        <div class="overlay"><span class="right">FOUNDER</span><span class="left">RAE</span></div></a>
+  </div>
+  </div>
+  <div class="filterDiv client">
+    <div class="container">
+      <a href="caker.html"><img src="images/Client/CakEr/caker1.jpg">
+        <div class="overlay"><span class="right">FOUNDER</span><span class="left">RAE</span></div></a>
+    </div>
+  </div>
+  <div class="filterDiv personal">
+    <div class="container">
+      <a href="mamories.html"><img src="images/Personal/Memories/5.jpg">
+        <div class="overlay"><span class="right">FOUNDER</span><span class="left">RAE</span></div></a>
+    </div>
+  </div>
+  <div class="filterDiv personal">
+    <div class="container">
+      <a href="nite.html"><img src="images/Personal/Nite/purple.jpg">
+        <div class="overlay"><span class="right">FOUNDER</span><span class="left">RAE</span></div></a>
+    </div>
+  </div>
+  </div>
+</div>
+
+    <footer>
+        <p> KALIBATA, JAKARTA SELATAN <br>
+            (021) 88245763</p>
+      <div class="socmed">
+        <a href="behance.net"><img src="images/footer/behance.png"></a>
+        <a href="instagram.com>"><img src="images/footer/instagram.png"></a>
+        <a href="youtube.com"><img src="images/footer/yutube.png"></a>
+      </div>
+    </footer>
+
+
+</body>
+
+<script>
+filterSelection("all")
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filterDiv");
+  if (c == "all") c = "";
+  for (i = 0; i < x.length; i++) {
+    w3RemoveClass(x[i], "show");
+    if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+  }
+}
+
+function w3AddClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    if (arr1.indexOf(arr2[i]) == -1) {element.className += " " + arr2[i];}
+  }
+}
+
+function w3RemoveClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    while (arr1.indexOf(arr2[i]) > -1) {
+      arr1.splice(arr1.indexOf(arr2[i]), 1);
+    }
+  }
+  element.className = arr1.join(" ");
+}
+
+// Add active class to the current button (highlight it)
+var btnContainer = document.getElementById("myBtnContainer");
+var btns = btnContainer.getElementsByClassName("btn");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener("click", function(){
+    var current = document.getElementsByClassName("active");
+    current[0].className = current[0].className.replace(" active", "");
+    this.className += " active";
+  });
+}
+</script>
+
+</html>
